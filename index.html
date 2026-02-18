@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Excalibur Traffic</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0f1a;
+      --bg2:#0a0d16;
+
+      --panel: rgba(255,255,255,.04);
+      --panel2: rgba(255,255,255,.03);
+
+      --stroke: rgba(255,255,255,.10);
+      --stroke2: rgba(255,255,255,.16);
+
+      --text: rgba(244,246,255,.92);
+      --muted: rgba(244,246,255,.60);
+
+      --accent: #ff2d74;
+      --accent2:#4f7cff;
+
+      --good:#22c55e;
+      --warn:#fbbf24;
+      --bad:#ef4444;
+      --violet:#a855f7;
+
+      --shadow: 0 16px 50px rgba(0,0,0,.45);
+      --shadow2: 0 10px 26px rgba(0,0,0,.30);
+      --radius: 18px;
+
+      --ring: 0 0 0 4px rgba(255,45,116,.18);
+      --ring2: 0 0 0 4px rgba(79,124,255,.18);
+
+      --menuText: rgba(244,246,255,.88);
+      --menuMuted: rgba(244,246,255,.68);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 14% -10%, rgba(79,124,255,.22), transparent 55%),
+        radial-gradient(900px 600px at 105% 15%, rgba(255,45,116,.15), transparent 55%),
+        radial-gradient(1200px 900px at 55% 110%, rgba(168,85,247,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap{
+      max-width: 1760px;
+      margin:0 auto;
+      padding: 18px 20px 26px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow2);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      letter-spacing:.01em;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,45,116,.14);
+    }
+    .meta{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:4px;
+      line-height:1.2;
+    }
+    .muted{
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: rgba(244,246,255,.92);
+      padding: 10px 13px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease, box-shadow .12s ease;
+      font-size: 13px;
+      font-weight: 700;
+      white-space:nowrap;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.07);
+    }
+    .btn:focus{ outline:none; box-shadow: var(--ring), inset 0 1px 0 rgba(255,255,255,.06); }
+
+    .btn.small{
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(255,45,116,.98), rgba(255,45,116,.76));
+      border-color: rgba(255,45,116,.45);
+      box-shadow: 0 18px 40px rgba(255,45,116,.22);
+    }
+    .btn.primary:hover{
+      border-color: rgba(255,45,116,.62);
+      box-shadow: 0 22px 52px rgba(255,45,116,.26);
+    }
+
+    .btn.active{
+      border-color: rgba(79,124,255,.60);
+      background: rgba(79,124,255,.12);
+      box-shadow: var(--ring2), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+
+    .menu{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow2);
+      color: var(--menuText);
+    }
+    .menu *{ color: inherit; }
+
+    .menu h3{
+      margin:0 0 12px;
+      font-size:12px;
+      color: var(--menuMuted);
+      font-weight: 900;
+      letter-spacing:.10em;
+      text-transform: uppercase;
+    }
+
+    .navbtn{
+      width:100%;
+      text-align:left;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin:10px 0;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease, box-shadow .12s ease;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--menuText);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .navbtn:hover{
+      border-color: rgba(255,255,255,.22);
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.04);
+    }
+    .navbtn.active{
+      border-color: rgba(255,45,116,.55);
+      background: rgba(255,45,116,.12);
+      box-shadow: var(--ring), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      font-size: 12px;
+      font-weight: 900;
+      white-space:nowrap;
+      background: rgba(255,255,255,.04);
+      color: rgba(244,246,255,.92);
+    }
+
+    .panel{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 680px;
+      box-shadow: var(--shadow);
+    }
+    .view{display:none}
+    .view.active{display:block}
+
+    .filtersRow{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+
+    select, input[type="text"], input[type="date"]{
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(10, 14, 24, .72);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    input::placeholder{ color: rgba(244,246,255,.40); font-weight:600; }
+
+    select{
+      min-width: 290px;
+      appearance:none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, rgba(244,246,255,.85) 50%),
+        linear-gradient(135deg, rgba(244,246,255,.85) 50%, transparent 50%);
+      background-position:
+        calc(100% - 18px) 55%,
+        calc(100% - 12px) 55%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 36px;
+    }
+    select option{ background: #0a0e18; color: #f4f6ff; }
+
+    select:focus, input:focus{
+      border-color: rgba(255,45,116,.55);
+      box-shadow: var(--ring), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .hint{
+      font-size: 12px;
+      color: var(--menuMuted);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi{
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .kpi .v{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .01em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi .l{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 800;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 190px;
+      overflow:auto;
+      padding-right: 6px;
+    }
+    .chip{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 8px 11px;
+      border-radius: 999px;
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease, box-shadow .12s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.04);
+    }
+    .chip.active{
+      border-color: rgba(255,45,116,.55);
+      background: rgba(255,45,116,.14);
+      box-shadow: var(--ring), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .chips::-webkit-scrollbar,
+    .tableWrap::-webkit-scrollbar{
+      height: 10px;
+      width: 10px;
+    }
+    .chips::-webkit-scrollbar-thumb,
+    .tableWrap::-webkit-scrollbar-thumb{
+      background: rgba(255,255,255,.14);
+      border-radius: 999px;
+      border: 2px solid rgba(0,0,0,.20);
+    }
+    .chips::-webkit-scrollbar-track,
+    .tableWrap::-webkit-scrollbar-track{
+      background: rgba(0,0,0,.10);
+      border-radius: 999px;
+    }
+
+    .tableWrap{
+      width:100%;
+      overflow:auto;
+      border-radius: 18px;
+      margin-top: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      min-width: 980px;
+    }
+    thead th{
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(0,0,0,.35);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      color: rgba(244,246,255,.90);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .02em;
+      text-align:left;
+      padding: 12px 12px;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+    }
+    tbody td{
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 12px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      vertical-align: top;
+    }
+    tbody tr:hover td{
+      background: rgba(79,124,255,.06);
+    }
+    .num{text-align:right; font-variant-numeric: tabular-nums;}
+    .empty{
+      padding: 14px;
+      border: 1px dashed rgba(255,255,255,.18);
+      border-radius: 18px;
+      margin-top: 14px;
+      color: var(--muted);
+      background: rgba(0,0,0,.14);
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .tag.dep{border-color:rgba(34,197,94,.35); background:rgba(34,197,94,.14); color:#d8ffe6;}
+    .tag.redep{border-color:rgba(79,124,255,.35); background:rgba(79,124,255,.14); color:#e7efff;}
+    .tag.win{border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.14); color:#fff6dd;}
+
+    .status{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      white-space: nowrap;
+    }
+    .status.ok{border-color:rgba(34,197,94,.35); background:rgba(34,197,94,.14); color:#d8ffe6;}
+    .status.bad{border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.12); color:#ffe1e1;}
+    .status.gray{border-color:rgba(148,163,184,.25); background:rgba(148,163,184,.08); color:rgba(244,246,255,.86);}
+    .status.warn{border-color:rgba(251,191,36,.45); background:rgba(251,191,36,.16); color:#fff6dd;}
+    .status.blue{border-color:rgba(79,124,255,.45); background:rgba(79,124,255,.16); color:#e7efff;}
+
+    .pager{
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      justify-content:center;
+      margin-top: 14px;
+      flex-wrap:wrap;
+    }
+    .pagebtn{min-width:36px;text-align:center}
+    .pagebtn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns: 1fr}
+      select{min-width:100%}
+      .kpis{grid-template-columns: repeat(2, minmax(0,1fr))}
+      table{min-width:900px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="brand"><span class="dot"></span><span>Excalibur Traffic</span></div>
+        <div class="meta" id="metaLine">…</div>
+      </div>
+
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+        <!-- CRM -->
+        <button class="btn small active" id="crmES">ES</button>
+        <button class="btn small" id="crmIT">IT</button>
+        <button class="btn small" id="crmALL">ALL</button>
+
+        <span style="width:1px;height:26px;background:rgba(255,255,255,.12);display:inline-block;margin:0 4px;border-radius:999px;"></span>
+
+        <!-- RANGE -->
+        <button class="btn small active" id="rngAll">Всі</button>
+        <button class="btn small" id="rngThis">Поточний</button>
+        <button class="btn small" id="rngLast">Минулий</button>
+        <button class="btn small" id="rngCustom">Дати</button>
+        <input id="dateFrom" type="date" style="display:none; min-width:160px;" />
+        <input id="dateTo" type="date" style="display:none; min-width:160px;" />
+
+        <button class="btn primary" id="btnRefresh">Оновити</button>
+        <button class="btn" id="btnPrev">←</button>
+        <button class="btn" id="btnNext">→</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="menu">
+        <h3>Меню</h3>
+        <button class="navbtn active" id="navStats">
+          <span>Середні чеки</span><span class="pill">продукти</span>
+        </button>
+        <button class="navbtn" id="navOrders">
+          <span>Замовлення</span><span class="pill" id="ordersBadge">…</span>
+        </button>
+        <button class="navbtn" id="navLinks">
+          <span>Посилання</span><span class="pill">soon</span>
+        </button>
+
+        <div class="hint">
+          CRM / Дати зверху — впливають на всі вкладки.<br>
+          “Середні чеки” — вибір продукту.<br>
+          “Замовлення” — вибір менеджера + його статистика.
+        </div>
+      </div>
+
+      <div class="panel">
+        <!-- STATS: products -->
+        <div class="view active" id="viewStats">
+          <div style="font-weight:900; font-size:16px;">Середні чеки</div>
+          <div class="muted">Обери продукт — побачиш деп/редеп/суми/середній чек по твоїй логіці.</div>
+
+          <div class="filtersRow">
+            <input id="productSearch" type="text" placeholder="Пошук продукту…" />
+            <button class="btn small" id="btnAllProducts">Всі</button>
+          </div>
+
+          <div class="chips" id="productChips"></div>
+
+          <div class="kpis" id="prodKpis"></div>
+          <div id="prodTableWrap"></div>
+          <div class="empty" id="prodEmpty" style="display:none;"></div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="view" id="viewOrders">
+          <div style="font-weight:900; font-size:16px;">Замовлення</div>
+          <div class="muted" id="ordersMeta">…</div>
+
+          <div class="filtersRow">
+            <select id="managerSelect">
+              <option value="">Вибрати менеджера…</option>
+            </select>
+
+            <select id="managerProductSelect">
+              <option value="">Всі продукти менеджера</option>
+            </select>
+          </div>
+
+          <div class="kpis" id="mgrKpis"></div>
+          <div id="mgrTableWrap"></div>
+
+          <div id="ordersTableWrap"></div>
+          <div class="pager" id="pager"></div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="view" id="viewLinks">
+          <div style="font-weight:900; font-size:16px;">Посилання</div>
+          <div class="empty">Додамо пізніше.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const ORDERS_LIMIT = 25;
+
+  const TAG_DEP = "Деп";
+  const TAG_REDEP = ["Редеп 1","Редеп 2","Редеп 3","Редеп 4","Редеп 5"];
+
+  // мапа статусів приходить з сервера (для ES/IT). Для ALL ми не покладаємось на id.
+  let STATUS_MAP = {};
+
+  const STATUS_TRANSLATE = {
+    "new": "Новий",
+    "completed": "Виконано",
+    "complete": "Виконано",
+    "done": "Виконано",
+    "won payout": "Виплата виграшу",
+    "payout": "Виплата виграшу",
+    "money on hold": "Гроші в холді",
+    "hold": "Гроші в холді",
+    "dropped": "Кинули",
+    "canceled": "Скасовано",
+  };
+
+  let view="stats";
+  let page=1, lastPage=1, totalOrders=0;
+
+  let selectedCrm = "ES";        // ES | IT | ALL
+  let selectedRange = "all";     // all | this_month | last_month | custom
+  let dateFrom = "";             // YYYY-MM-DD
+  let dateTo = "";               // YYYY-MM-DD
+
+  let selectedProduct="";
+  let selectedManager="";
+  let managerProduct="";
+
+  const $ = (id)=>document.getElementById(id);
+
+  async function loadStatuses(){
+    if(selectedCrm === "ALL"){
+      STATUS_MAP = {};
+      return;
+    }
+    const r = await fetch(`/api/order-statuses?crm=${encodeURIComponent(selectedCrm)}`, {cache:"no-store"});
+    const data = await r.json();
+    if(!r.ok || data?.error){
+      console.log("order-statuses error", data);
+      STATUS_MAP = {};
+      return;
+    }
+    const list = Array.isArray(data.statuses) ? data.statuses : [];
+    STATUS_MAP = {};
+    for(const s of list){
+      STATUS_MAP[String(s.id)] = s.name;
+    }
+  }
+
+  function esc(s){return (s??"").toString().replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
+  function money(n){return Number(n||0).toFixed(2);}
+
+  function normStatusName(raw){
+    let s = (raw || "").toString().trim();
+    if(!s) return "";
+
+    const low = s.toLowerCase();
+
+    if(STATUS_TRANSLATE[low]) return STATUS_TRANSLATE[low];
+
+    if(low.includes("new")) return "Новий";
+    if(low.includes("complete")) return "Виконано";
+    if(low.includes("completed")) return "Виконано";
+    if(low.includes("hold")) return "Гроші в холді";
+    if(low.includes("payout") || low.includes("win")) return "Виплата виграшу";
+
+    return s;
+  }
+
+  function statusBadge(id, nameFromApi, tagsArr){
+    const raw =
+      (nameFromApi && nameFromApi.trim())
+        ? nameFromApi
+        : (STATUS_MAP[String(id)] || "");
+
+    const name = normStatusName(raw) || ("status_id:"+id);
+    const low = name.toLowerCase();
+    const tags = Array.isArray(tagsArr) ? tagsArr : [];
+
+    let cls = "status gray";
+
+    // 🔴 червоний
+    if (low.includes("кинул") || low.includes("не трекнув")) {
+      cls = "status bad";
+    }
+    // 🟡 жовтий
+    else if (low.includes("холд")) {
+      cls = "status warn";
+    }
+    // 🔵 синій
+    else if (low.includes("новий")) {
+      cls = "status blue";
+    }
+    // 🟢 зелений
+    else if (
+      low.includes("викон") ||
+      low.includes("виплата виграшу") ||
+      low.includes("за власні кошти")
+    ) {
+      cls = "status ok";
+    }
+
+    // підстраховка "не трекнувся деп"
+    const hasDep = tags.includes(TAG_DEP);
+    if(low.includes("не трекнув") && hasDep){
+      cls = "status bad";
+    }
+
+    return `<span class="${cls}">${esc(name)}</span>`;
+  }
+
+  function tagBadge(t){
+    if(t===TAG_DEP) return `<span class="tag dep">${esc(t)}</span>`;
+    if(TAG_REDEP.includes(t)) return `<span class="tag redep">${esc(t)}</span>`;
+    if(t==="Виплата виграшу") return `<span class="tag win">${esc(t)}</span>`;
+    return `<span class="tag">${esc(t)}</span>`;
+  }
+
+  function setView(v){
+    view=v;
+    $("navStats").classList.toggle("active", v==="stats");
+    $("navOrders").classList.toggle("active", v==="orders");
+    $("navLinks").classList.toggle("active", v==="links");
+
+    $("viewStats").classList.toggle("active", v==="stats");
+    $("viewOrders").classList.toggle("active", v==="orders");
+    $("viewLinks").classList.toggle("active", v==="links");
+    updateMeta();
+  }
+
+  function updateMeta(){
+    const rangeLabel =
+      selectedRange==="all" ? "Всі" :
+      selectedRange==="this_month" ? "Поточний" :
+      selectedRange==="last_month" ? "Минулий" :
+      (selectedRange==="custom" ? `${dateFrom||"…"} → ${dateTo||"…"}` : selectedRange);
+
+    if(view==="orders"){
+      $("metaLine").textContent = `CRM: ${selectedCrm} • Період: ${rangeLabel} • Замовлення: стор. ${page}/${lastPage} • всього: ${totalOrders}`;
+    } else if(view==="stats"){
+      $("metaLine").textContent = `CRM: ${selectedCrm} • Період: ${rangeLabel} • Продукт: ${selectedProduct ? selectedProduct : "всі"}`;
+    } else {
+      $("metaLine").textContent = `CRM: ${selectedCrm} • Період: ${rangeLabel}`;
+    }
+  }
+
+  function queryCommon(){
+    const parts = [];
+    parts.push(`crm=${encodeURIComponent(selectedCrm)}`);
+
+    if(selectedRange==="custom"){
+      if(dateFrom) parts.push(`from=${encodeURIComponent(dateFrom)}`);
+      if(dateTo) parts.push(`to=${encodeURIComponent(dateTo)}`);
+    } else if(selectedRange && selectedRange!=="all"){
+      parts.push(`range=${encodeURIComponent(selectedRange)}`);
+    }
+
+    return parts.join("&");
+  }
+
+  function setActiveButtons(group, activeId){
+    group.forEach(id=>$(id).classList.toggle("active", id===activeId));
+  }
+
+  function showDateInputs(show){
+    $("dateFrom").style.display = show ? "" : "none";
+    $("dateTo").style.display = show ? "" : "none";
+  }
+
+  // ===== PRODUCTS (Stats tab) =====
+  async function loadProductList(){
+    const r = await fetch(`/api/product-list?${queryCommon()}`, {cache:"no-store"});
+    const data = await r.json();
+    if(!r.ok || data?.error){
+      $("productChips").innerHTML = "";
+      $("prodEmpty").style.display="block";
+      $("prodEmpty").textContent="Помилка: не вдалося завантажити список продуктів.";
+      console.log("product-list error", data);
+      return;
+    }
+    const list = Array.isArray(data.products) ? data.products : [];
+    renderProductChips(list);
+  }
+
+  function renderProductChips(list){
+    const q = ($("productSearch").value||"").trim().toLowerCase();
+    const filtered = q ? list.filter(x=>x.toLowerCase().includes(q)) : list;
+
+    $("productChips").innerHTML = filtered.map(p=>{
+      const active = p===selectedProduct ? "active" : "";
+      return `<div class="chip ${active}" data-prod="${esc(p)}">${esc(p)}</div>`;
+    }).join("");
+
+    $("productChips").querySelectorAll(".chip").forEach(el=>{
+      el.onclick = ()=>{
+        selectedProduct = el.getAttribute("data-prod");
+        loadProductStats();
+        renderProductChips(list);
+      };
+    });
+
+    updateMeta();
+  }
+
+  function renderKpis(elId, totals){
+    $(elId).innerHTML = `
+      <div class="kpi"><div class="v">${totals.depCount||0}</div><div class="l">Депозитів</div></div>
+      <div class="kpi"><div class="v">${totals.redepCount||0}</div><div class="l">Редепів</div></div>
+      <div class="kpi"><div class="v">${money(totals.totalSum||0)}</div><div class="l">Загальна сума</div></div>
+      <div class="kpi"><div class="v">${money(totals.avgCheck||0)}</div><div class="l">Середній чек</div></div>
+    `;
+  }
+
+  async function loadProductStats(){
+    $("prodEmpty").style.display="none";
+    $("prodTableWrap").innerHTML = "";
+    $("prodKpis").innerHTML = `<div class="empty" style="grid-column:1/-1">Завантаження…</div>`;
+
+    const base = selectedProduct
+      ? `/api/product-stats?product=${encodeURIComponent(selectedProduct)}&${queryCommon()}`
+      : `/api/product-stats?${queryCommon()}`;
+
+    const r = await fetch(base, {cache:"no-store"});
+    const data = await r.json();
+
+    if(!r.ok || data?.error){
+      $("prodKpis").innerHTML = "";
+      $("prodTableWrap").innerHTML = "";
+      $("prodEmpty").style.display="block";
+      $("prodEmpty").textContent="Помилка завантаження статистики продуктів.";
+      console.log("product-stats error", data);
+      return;
+    }
+
+    renderKpis("prodKpis", data.totals||{});
+
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    if(!rows.length){
+      $("prodTableWrap").innerHTML = "";
+      $("prodEmpty").style.display="block";
+      $("prodEmpty").textContent="Нема даних.";
+      return;
+    }
+
+    $("prodTableWrap").innerHTML = `
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Продукт</th>
+              <th class="num" style="width:90px;">Деп</th>
+              <th class="num" style="width:90px;">Редеп</th>
+              <th class="num" style="width:120px;">Сума деп</th>
+              <th class="num" style="width:120px;">Сума редеп</th>
+              <th class="num" style="width:120px;">Всього</th>
+              <th class="num" style="width:120px;">Сер. чек</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(p=>`
+              <tr>
+                <td style="font-weight:900">${esc(p.product)}</td>
+                <td class="num"><span class="tag dep">${p.depCount}</span></td>
+                <td class="num"><span class="tag redep">${p.redepCount}</span></td>
+                <td class="num">${money(p.depSum)}</td>
+                <td class="num">${money(p.redepSum)}</td>
+                <td class="num"><b>${money(p.totalSum)}</b></td>
+                <td class="num"><b>${money(p.avgCheck)}</b></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+    updateMeta();
+  }
+
+  // ===== ORDERS + MANAGER STATS (Orders tab) =====
+  async function loadManagers(){
+    const sel = $("managerSelect");
+    sel.innerHTML = `<option value="">Завантаження...</option>`;
+    const r = await fetch(`/api/managers?${queryCommon()}`, {cache:"no-store"});
+    const data = await r.json();
+    if(!r.ok || data?.error){
+      sel.innerHTML = `<option value="">Помилка</option>`;
+      console.log("managers error", data);
+      return;
+    }
+    const managers = Array.isArray(data.managers) ? data.managers : [];
+    sel.innerHTML = `<option value="">Вибрати менеджера…</option>`;
+    for(const m of managers){
+      const opt = document.createElement("option");
+      opt.value = m; opt.textContent = m;
+      sel.appendChild(opt);
+    }
+    if(selectedManager && !managers.includes(selectedManager)){
+      selectedManager="";
+      $("managerSelect").value="";
+      managerProduct="";
+      $("managerProductSelect").innerHTML = `<option value="">Всі продукти менеджера</option>`;
+    }
+  }
+
+  async function loadOrders(){
+    $("ordersTableWrap").innerHTML = `<div class="empty">Завантаження замовлень…</div>`;
+    $("pager").innerHTML = "";
+
+    const r = await fetch(`/api/orders-view?page=${page}&limit=${ORDERS_LIMIT}&${queryCommon()}`, {cache:"no-store"});
+    const data = await r.json();
+    if(!r.ok || data?.error){
+      $("ordersTableWrap").innerHTML = `<div class="empty">Помилка завантаження</div>`;
+      console.log("orders error", data);
+      return;
+    }
+
+    if(selectedCrm === "ALL"){
+      totalOrders = Number(data.total||0);
+      lastPage = Math.max(1, Math.ceil(totalOrders / ORDERS_LIMIT));
+    } else {
+      lastPage = Number(data.last_page||1);
+      totalOrders = Number(data.total||0);
+    }
+
+    $("ordersBadge").textContent = `${totalOrders}`;
+    $("ordersMeta").textContent = `Сторінка ${page}/${lastPage} • На сторінці: ${data.rows?.length||0}`;
+    updateMeta();
+
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    if(!rows.length){
+      $("ordersTableWrap").innerHTML = `<div class="empty">Пусто</div>`;
+      renderPager();
+      return;
+    }
+
+    $("ordersTableWrap").innerHTML = `
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:84px;">№</th>
+              <th style="width:160px;">Створено</th>
+              <th style="width:140px;">Статус</th>
+              <th style="width:220px;">Менеджер</th>
+              <th>Покупець</th>
+              <th>Продукт / теги</th>
+              <th class="num" style="width:120px;">Сума</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(o=>{
+              const created = esc((o.createdAt||"").replace("T"," ").replace(".000000Z",""));
+              const tags = (o.tags||[]).map(tagBadge).join("");
+              return `
+                <tr>
+                  <td><b>${esc(o.id)}</b></td>
+                  <td>${created}</td>
+                  <td>${statusBadge(Number(o.statusId||0), o.statusName||"", o.tags||[])}</td>
+                  <td>${esc(o.manager||"")}</td>
+                  <td>${esc(o.buyer||"")}</td>
+                  <td>
+                    <div style="font-weight:900">${esc(o.productNames||"")}</div>
+                    <div style="margin-top:6px">${tags}</div>
+                  </td>
+                  <td class="num"><b>${money(o.purchaseSum||0)}</b></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+    renderPager();
+  }
+
+  function renderPager(){
+    const el = $("pager");
+    el.innerHTML = "";
+
+    const mkBtn=(label, fn, disabled=false, active=false)=>{
+      const b=document.createElement("button");
+      b.className="btn small pagebtn" + (active?" active":"");
+      b.textContent=label;
+      b.disabled=disabled;
+      b.onclick=fn;
+      return b;
+    };
+
+    el.appendChild(mkBtn("←", ()=>{page=Math.max(1,page-1); loadOrders();}, page===1));
+
+    const w=7;
+    const start=Math.max(1, page-Math.floor(w/2));
+    const end=Math.min(lastPage, start+w-1);
+    const realStart=Math.max(1, end-w+1);
+
+    if(realStart>1) el.appendChild(mkBtn("1", ()=>{page=1;loadOrders();}, false, page===1));
+    if(realStart>2) el.appendChild(mkBtn("…", ()=>{}, true));
+
+    for(let p=realStart;p<=end;p++){
+      el.appendChild(mkBtn(String(p), ()=>{page=p;loadOrders();}, false, p===page));
+    }
+
+    if(end<lastPage-1) el.appendChild(mkBtn("…", ()=>{}, true));
+    if(end<lastPage) el.appendChild(mkBtn(String(lastPage), ()=>{page=lastPage;loadOrders();}, false, page===lastPage));
+
+    el.appendChild(mkBtn("→", ()=>{page=Math.min(lastPage,page+1); loadOrders();}, page===lastPage));
+  }
+
+  async function loadManagerStats(){
+    if(!selectedManager){
+      $("mgrKpis").innerHTML="";
+      $("mgrTableWrap").innerHTML=`<div class="empty">Вибери менеджера, щоб побачити його статистику.</div>`;
+      $("managerProductSelect").innerHTML = `<option value="">Всі продукти менеджера</option>`;
+      return;
+    }
+
+    $("mgrKpis").innerHTML=`<div class="empty" style="grid-column:1/-1">Завантаження статистики менеджера…</div>`;
+    $("mgrTableWrap").innerHTML = "";
+
+    const url = `/api/manager-product-stats?manager=${encodeURIComponent(selectedManager)}&product=${encodeURIComponent(managerProduct||"")}&${queryCommon()}`;
+    const r = await fetch(url, {cache:"no-store"});
+    const data = await r.json();
+
+    if(!r.ok || data?.error){
+      $("mgrKpis").innerHTML="";
+      $("mgrTableWrap").innerHTML=`<div class="empty">Помилка статистики (дивись Console)</div>`;
+      console.log("manager-product-stats error", data);
+      return;
+    }
+
+    renderKpis("mgrKpis", data.totals||{});
+
+    const sel = $("managerProductSelect");
+    const prods = Array.isArray(data.productsList) ? data.productsList : [];
+    sel.innerHTML = `<option value="">Всі продукти менеджера</option>`;
+    for(const p of prods){
+      const opt=document.createElement("option");
+      opt.value=p; opt.textContent=p;
+      sel.appendChild(opt);
+    }
+    sel.value = managerProduct || "";
+
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    if(!rows.length){
+      $("mgrTableWrap").innerHTML = `<div class="empty">Нема даних по цьому менеджеру/фільтру.</div>`;
+      return;
+    }
+
+    $("mgrTableWrap").innerHTML = `
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Продукт</th>
+              <th class="num" style="width:90px;">Деп</th>
+              <th class="num" style="width:90px;">Редеп</th>
+              <th class="num" style="width:120px;">Сума деп</th>
+              <th class="num" style="width:120px;">Сума редеп</th>
+              <th class="num" style="width:120px;">Всього</th>
+              <th class="num" style="width:120px;">Сер. чек</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(p=>`
+              <tr>
+                <td style="font-weight:900">${esc(p.product)}</td>
+                <td class="num"><span class="tag dep">${p.depCount}</span></td>
+                <td class="num"><span class="tag redep">${p.redepCount}</span></td>
+                <td class="num">${money(p.depSum)}</td>
+                <td class="num">${money(p.redepSum)}</td>
+                <td class="num"><b>${money(p.totalSum)}</b></td>
+                <td class="num"><b>${money(p.avgCheck)}</b></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  // ===== UI: CRM & RANGE buttons =====
+  async function applyCrm(crm){
+    selectedCrm = crm;
+    setActiveButtons(["crmES","crmIT","crmALL"], crm==="ES"?"crmES":crm==="IT"?"crmIT":"crmALL");
+    page = 1;
+    selectedManager = "";
+    managerProduct = "";
+    $("managerSelect").value = "";
+    $("managerProductSelect").innerHTML = `<option value="">Всі продукти менеджера</option>`;
+
+    await loadStatuses();
+    loadProductList();
+    loadProductStats();
+    loadManagers();
+    if(view==="orders"){ loadOrders(); loadManagerStats(); }
+    updateMeta();
+  }
+
+  function applyRange(mode){
+    selectedRange = mode;
+    setActiveButtons(["rngAll","rngThis","rngLast","rngCustom"],
+      mode==="all"?"rngAll":mode==="this_month"?"rngThis":mode==="last_month"?"rngLast":"rngCustom");
+
+    const isCustom = (mode === "custom");
+    showDateInputs(isCustom);
+
+    page = 1;
+    loadProductList();
+    loadProductStats();
+    loadManagers();
+    if(view==="orders"){ loadOrders(); loadManagerStats(); }
+    updateMeta();
+  }
+
+  // ===== EVENTS =====
+  $("navStats").onclick = ()=>setView("stats");
+  $("navOrders").onclick = ()=>{setView("orders"); loadOrders(); loadManagerStats();};
+  $("navLinks").onclick = ()=>setView("links");
+
+  $("btnPrev").onclick = ()=>{ if(view==="orders"){page=Math.max(1,page-1); loadOrders();} };
+  $("btnNext").onclick = ()=>{ if(view==="orders"){page=Math.min(lastPage,page+1); loadOrders();} };
+
+  $("btnRefresh").onclick = ()=>{
+    loadProductList();
+    loadProductStats();
+    loadManagers();
+    if(view==="orders"){ loadOrders(); loadManagerStats(); }
+  };
+
+  $("btnAllProducts").onclick = ()=>{
+    selectedProduct="";
+    loadProductStats();
+    loadProductList();
+  };
+
+  $("productSearch").addEventListener("input", ()=>loadProductList());
+
+  $("managerSelect").onchange = (e)=>{
+    selectedManager = e.target.value || "";
+    managerProduct = "";
+    loadManagerStats();
+  };
+
+  $("managerProductSelect").onchange = (e)=>{
+    managerProduct = e.target.value || "";
+    loadManagerStats();
+  };
+
+  $("crmES").onclick = ()=>applyCrm("ES");
+  $("crmIT").onclick = ()=>applyCrm("IT");
+  $("crmALL").onclick = ()=>applyCrm("ALL");
+
+  $("rngAll").onclick = ()=>applyRange("all");
+  $("rngThis").onclick = ()=>applyRange("this_month");
+  $("rngLast").onclick = ()=>applyRange("last_month");
+  $("rngCustom").onclick = ()=>applyRange("custom");
+
+  $("dateFrom").onchange = (e)=>{ dateFrom = e.target.value || ""; if(selectedRange==="custom"){ applyRange("custom"); } };
+  $("dateTo").onchange = (e)=>{ dateTo = e.target.value || ""; if(selectedRange==="custom"){ applyRange("custom"); } };
+
+  // INIT
+  document.addEventListener("DOMContentLoaded", async ()=>{
+    showDateInputs(false);
+    updateMeta();
+    await loadStatuses();
+    await loadProductList();
+    await loadProductStats();
+    await loadManagers();
+  });
+</script>
+</body>
+</html>
